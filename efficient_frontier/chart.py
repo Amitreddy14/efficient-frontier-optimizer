@@ -69,7 +69,7 @@ def frontier_chart(analysis: Analysis) -> go.Figure:
         ),
     )
     fig.add_scatter(
-        name="Risk removed by diversification",
+        name="Diversification benefit",
         x=[best.volatility, best.undiversified_volatility],
         y=[best.expected_return] * 2,
         mode="lines+markers",
@@ -89,6 +89,7 @@ def frontier_chart(analysis: Analysis) -> go.Figure:
         text=list(market.tickers),
         textposition="middle right",
         textfont={"color": INK, "size": 12},
+        cliponaxis=False,
         marker={"size": 10, "color": MUTED, "line": {"color": "white", "width": 2}},
         hovertemplate=f"<b>100%% %{{text}}</b><br>{_SCORE_HOVER}<extra></extra>",
     )

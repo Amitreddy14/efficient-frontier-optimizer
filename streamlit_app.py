@@ -63,7 +63,7 @@ a.metric("Max Sharpe ratio", f"{best.sharpe:.2f}", f"{best.sharpe - equal.sharpe
 b.metric("Expected return", f"{best.expected_return:.1%}")
 c.metric("Risk", f"{best.volatility:.1%}")
 d.metric(
-    "Risk removed by diversification",
+    "Risk removed",
     f"{(best.undiversified_volatility - best.volatility) * 100:.1f} pts",
     help="How much lower the risk is than if the same stocks always moved together.",
 )

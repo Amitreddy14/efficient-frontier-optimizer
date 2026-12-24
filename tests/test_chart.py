@@ -15,7 +15,7 @@ def test_frontier_chart_shows_every_layer(analysis):
     assert list(traces) == [
         "5,000 random mixes",
         "Efficient frontier",
-        "Risk removed by diversification",
+        "Diversification benefit",
         "Single stocks",
         "Min variance",
         "Max Sharpe",

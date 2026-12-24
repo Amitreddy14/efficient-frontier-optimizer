@@ -5,6 +5,8 @@
 Mix five stocks 5,000 random ways, plot every mix by risk and return, colour it by Sharpe
 ratio, then solve for the efficient frontier and the max Sharpe mix with SciPy.
 
+**[Open the live app](https://efficient-frontier-optimizer-ezu7selzpqxqnyhi2aaccv.streamlit.app/)**
+
 ![Efficient frontier of AAPL, JPM, JNJ, XOM and WMT, 2018-2022](docs/frontier.png)
 
 ## Result
