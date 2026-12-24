@@ -1,0 +1,45 @@
+[project]
+name = "efficient-frontier-optimizer"
+version = "0.1.0"
+description = "Mean-variance portfolio optimisation: 5,000 random mixes, the efficient frontier and the max Sharpe portfolio."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=2.2",
+    "pandas>=2.2",
+    "plotly>=6.0",
+    "scipy>=1.15",
+    "streamlit>=1.50",
+    "yfinance>=1.0",
+]
+
+[project.scripts]
+efficient-frontier = "efficient_frontier.cli:main"
+
+[dependency-groups]
+dev = ["mypy", "pandas-stubs", "pytest", "pytest-cov", "ruff"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["efficient_frontier"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "N", "SIM", "RUF"]
+
+[tool.mypy]
+strict = true
+files = ["efficient_frontier", "streamlit_app.py"]
+
+[[tool.mypy.overrides]]
+module = ["plotly.*", "scipy.*", "yfinance.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+addopts = "--cov=efficient_frontier --cov-report=term-missing --cov-fail-under=90"
+testpaths = ["tests"]
